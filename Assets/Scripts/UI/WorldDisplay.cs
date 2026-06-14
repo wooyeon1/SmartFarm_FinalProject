@@ -96,16 +96,22 @@ namespace SmartFarm.UI
             var cam = camGO.GetComponent<Camera>();
             if (cam == null) return;
 
-            var rt = new RenderTexture(512, 288, 16, RenderTextureFormat.Default);
+            var rt = new RenderTexture(512, 288, 16, RenderTextureFormat.ARGB32);
             rt.filterMode = FilterMode.Bilinear;
             rt.Create();
             cam.targetTexture = rt;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0f, 0.02f, 0.06f);
             cam.enabled = true;
 
-            // URP Unlit 또는 Lit 재질에 RenderTexture 적용
             var rend = panel.GetComponent<Renderer>();
             if (rend == null) return;
-            var mat = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+
+            // Resources 폴더의 material을 사용해 빌드에서 셰이더가 제거되지 않도록 보장
+            var templateMat = Resources.Load<Material>("CCTV_Unlit");
+            Material mat = templateMat != null
+                ? new Material(templateMat)
+                : new Material(Shader.Find("Universal Render Pipeline/Unlit"));
             mat.SetTexture("_BaseMap", rt);
             mat.SetColor("_BaseColor", Color.white);
             rend.material = mat;

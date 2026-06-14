@@ -535,6 +535,7 @@ public static class SceneBuilder
         c1.fieldOfView   = 72f;
         c1.nearClipPlane = 0.1f;
         c1.farClipPlane  = 25f;
+        c1.clearFlags    = CameraClearFlags.SolidColor;
         c1.backgroundColor = new Color(0f, 0.02f, 0.06f);
         c1.enabled = false; // WorldDisplay가 활성화
 
@@ -547,6 +548,7 @@ public static class SceneBuilder
         c2.fieldOfView   = 60f;
         c2.nearClipPlane = 0.1f;
         c2.farClipPlane  = 18f;
+        c2.clearFlags    = CameraClearFlags.SolidColor;
         c2.backgroundColor = new Color(0f, 0.02f, 0.06f);
         c2.enabled = false;
     }
